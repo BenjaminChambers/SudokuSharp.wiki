@@ -26,3 +26,9 @@ for (Location loc=0; loc<81; loc++)
 ```
 This will cycle through every location on the board.
 
+Or, you may cycle by accessing the predefined collection All:
+```c#
+foreach (Location loc in Location.All)
+ { }
+```
+
