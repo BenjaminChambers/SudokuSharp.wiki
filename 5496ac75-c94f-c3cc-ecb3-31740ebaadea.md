@@ -3,7 +3,7 @@
 
 Initializes a new instance of the <a href="6d06ff94-7b3d-6f83-ebf5-41184b6dcd02">Puzzle</a> class, using the supplied solution and givens.
 
-**Namespace:**&nbsp;<a href="6eebcc1a-ea1f-9a07-5cd0-ef6a150fa20c">SudokuSharp</a><br />**Assembly:**&nbsp;SudokuSharp (in SudokuSharp.dll) Version: 1.6.5678.37352
+**Namespace:**&nbsp;<a href="6eebcc1a-ea1f-9a07-5cd0-ef6a150fa20c">SudokuSharp</a><br />**Assembly:**&nbsp;SudokuSharp (in SudokuSharp.dll) Version: 1.6.5679.15578
 
 ## Syntax
 
@@ -13,30 +13,6 @@ public Puzzle(
 	Board Solution,
 	Board Givens
 )
-```
-
-**VB**<br />
-``` VB
-Public Sub New ( 
-	Solution As Board,
-	Givens As Board
-)
-```
-
-**C++**<br />
-``` C++
-public:
-Puzzle(
-	Board^ Solution, 
-	Board^ Givens
-)
-```
-
-**F#**<br />
-``` F#
-new : 
-        Solution : Board * 
-        Givens : Board -> Puzzle
 ```
 
 

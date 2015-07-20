@@ -1,6 +1,4 @@
-- [Welcome to the [TODO: Add project name]](93ded810-aa19-43ee-a76f-6b9ce5f257a7)
-- [Version History](44efa529-6d77-404c-ac4b-09f61c085c46)
-  - [Version 1.0.0.0](957e5877-0a28-4fb3-8153-c0cdddb1e79d)
+- [Welcome to the SudokuSharp](93ded810-aa19-43ee-a76f-6b9ce5f257a7)
 - [SudokuSharp Namespace](6eebcc1a-ea1f-9a07-5cd0-ef6a150fa20c)
   - [Board Class](c55d5c8a-0a52-c68c-0579-94b7d492f477)
     - [Board Constructor](1e6f9167-8912-d2a4-75ad-bbd75af9720f)

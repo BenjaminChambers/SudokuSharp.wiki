@@ -1,4 +1,4 @@
-# Welcome to the [TODO: Add project name]
+# Welcome to the SudokuSharp
 
 This is a sample conceptual topic. You can use this as a starting point for adding more conceptual content to your help project.
 
@@ -20,4 +20,4 @@ See the **Conceptual Content** topics in the Sandcastle Help File Builder's help
 
 
 #### Other Resources
-<a href="44efa529-6d77-404c-ac4b-09f61c085c46">Version History</a><br />
+[44efa529-6d77-404c-ac4b-09f61c085c46]<br />

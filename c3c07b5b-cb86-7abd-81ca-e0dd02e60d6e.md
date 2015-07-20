@@ -3,33 +3,13 @@
 
 Returns whether this particular puzzle MAY be solved. Certain conditions are known to invalidate a puzzle, preventing the existence of a unique solution. This checks for those conditions.
 
-**Namespace:**&nbsp;<a href="6eebcc1a-ea1f-9a07-5cd0-ef6a150fa20c">SudokuSharp</a><br />**Assembly:**&nbsp;SudokuSharp (in SudokuSharp.dll) Version: 1.6.5678.37352
+**Namespace:**&nbsp;<a href="6eebcc1a-ea1f-9a07-5cd0-ef6a150fa20c">SudokuSharp</a><br />**Assembly:**&nbsp;SudokuSharp (in SudokuSharp.dll) Version: 1.6.5679.15578
 
 ## Syntax
 
 **C#**<br />
 ``` C#
 public bool IsValid { get; }
-```
-
-**VB**<br />
-``` VB
-Public ReadOnly Property IsValid As Boolean
-	Get
-```
-
-**C++**<br />
-``` C++
-public:
-property bool IsValid {
-	bool get ();
-}
-```
-
-**F#**<br />
-``` F#
-member IsValid : bool with get
-
 ```
 
 

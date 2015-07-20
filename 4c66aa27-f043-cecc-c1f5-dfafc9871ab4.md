@@ -3,33 +3,13 @@
 
 Returns whether or not the particular puzzle is solved.
 
-**Namespace:**&nbsp;<a href="6eebcc1a-ea1f-9a07-5cd0-ef6a150fa20c">SudokuSharp</a><br />**Assembly:**&nbsp;SudokuSharp (in SudokuSharp.dll) Version: 1.6.5678.37352
+**Namespace:**&nbsp;<a href="6eebcc1a-ea1f-9a07-5cd0-ef6a150fa20c">SudokuSharp</a><br />**Assembly:**&nbsp;SudokuSharp (in SudokuSharp.dll) Version: 1.6.5679.15578
 
 ## Syntax
 
 **C#**<br />
 ``` C#
 public bool IsSolved { get; }
-```
-
-**VB**<br />
-``` VB
-Public ReadOnly Property IsSolved As Boolean
-	Get
-```
-
-**C++**<br />
-``` C++
-public:
-property bool IsSolved {
-	bool get ();
-}
-```
-
-**F#**<br />
-``` F#
-member IsSolved : bool with get
-
 ```
 
 
