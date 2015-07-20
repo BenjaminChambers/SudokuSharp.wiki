@@ -3,7 +3,7 @@
 
 Returns whether this particular puzzle MAY be solved. Certain conditions are known to invalidate a puzzle, preventing the existence of a unique solution. This checks for those conditions.
 
-**Namespace:**&nbsp;<a href="6eebcc1a-ea1f-9a07-5cd0-ef6a150fa20c">SudokuSharp</a><br />**Assembly:**&nbsp;SudokuSharp (in SudokuSharp.dll) Version: 1.6.5679.15578
+**Namespace:**&nbsp;<a href="6eebcc1a-ea1f-9a07-5cd0-ef6a150fa20c">SudokuSharp</a><br />**Assembly:**&nbsp;SudokuSharp (in SudokuSharp.dll) Version: 1.6.5679.15943
 
 ## Syntax
 
@@ -15,6 +15,9 @@ public bool IsValid { get; }
 
 #### Property Value
 Type: <a href="http://msdn2.microsoft.com/en-us/library/a28wyd50" target="_blank">Boolean</a><br />`true` if this instance is valid; otherwise, `false`.
+
+## Remarks
+\[Missing <remarks> documentation for "P:SudokuSharp.Board.IsValid"\]
 
 ## See Also
 
