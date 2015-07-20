@@ -1,0 +1,331 @@
+<?xml version="1.0"?>
+<doc>
+    <assembly>
+        <name>SudokuSharp</name>
+    </assembly>
+    <members>
+        <member name="T:SudokuSharp.CellType">
+            <summary>
+            <see cref="T:SudokuSharp.CellType"/>s are used to define how a cell on a Sudoku board was filled in.
+            Possible values are Empty, Solution, or Guess.
+            </summary>
+        </member>
+        <member name="F:SudokuSharp.CellType.Empty">
+            <summary>
+            The Empty value represents a cell which is blank.
+            </summary>
+        </member>
+        <member name="F:SudokuSharp.CellType.Given">
+            <summary>
+            The Given value represents a cell which is filled in at the start of the puzzle. In some terminologies this is called a Hint.
+            </summary>
+        </member>
+        <member name="F:SudokuSharp.CellType.Guess">
+            <summary>
+            The Guess value represents a cell which was filled in by the user. This may or may not be the correct value for the cell.
+            </summary>
+        </member>
+        <member name="T:SudokuSharp.Cell">
+            <summary>
+            The <see cref="T:SudokuSharp.Cell"/> is returned by the Puzzle class. It contains useful information about every location in a Sudoku game, including:
+            </summary>
+        </member>
+        <member name="M:SudokuSharp.Cell.#ctor(SudokuSharp.Location,SudokuSharp.CellType,System.Int32,System.Boolean[])">
+            <summary>
+            Initializes a new instance of the <see cref="T:SudokuSharp.Cell"/> class.
+            </summary>
+            <param name="Where">The <see cref="T:SudokuSharp.Location"/>.</param>
+            <param name="Type">The <see cref="T:SudokuSharp.CellType"/>.</param>
+            <param name="Value">The number that is there.</param>
+            <param name="Pencils">A <see cref="T:System.Boolean"/> array of values representing the pencil marks; true for present, false for clear.
+            Note that the array contains values for 0-9 even though a pencil mark for 0 (clear) doesn't make sense. This just makes the handling easier.</param>
+        </member>
+        <member name="F:SudokuSharp.Cell.Where">
+            <summary>
+            The <see cref="T:SudokuSharp.Location"/> of the <see cref="T:SudokuSharp.Cell"/>.
+            </summary>
+        </member>
+        <member name="F:SudokuSharp.Cell.Value">
+            <summary>
+            The number placed in the <see cref="T:SudokuSharp.Cell"/>.
+            </summary>
+        </member>
+        <member name="F:SudokuSharp.Cell.Type">
+            <summary>
+            The <see cref="T:SudokuSharp.CellType"/> of the cell.
+            </summary>
+        </member>
+        <member name="P:SudokuSharp.Cell.PencilMarks">
+            <summary>
+            Gets a <see cref="T:System.Boolean"/> array of the pencil marks.
+            </summary>
+            <value>
+            An array of 10 <see cref="T:System.Boolean"/> values, for the numbers 0-9. True indicates the presence of a pencil mark, false indicates clear.
+            In many Sudoku games, these marks indicate whether a number MAY be placed in the cell.
+            </value>
+        </member>
+        <member name="T:SudokuSharp.Board">
+            <summary>
+            The basic Sudoku class.
+            It contains a grid of cells with values of 0-9; 0 corresponds to an empty cell, and the other digits the possible values.
+            </summary>
+        </member>
+        <member name="P:SudokuSharp.Board.IsSolved">
+            <summary>
+            Returns whether or not the particular puzzle is solved.
+            </summary>
+            <value>
+              <c>true</c> if this instance is solved; otherwise, <c>false</c>.
+            </value>
+        </member>
+        <member name="P:SudokuSharp.Board.IsValid">
+            <summary>
+            Returns whether this particular puzzle MAY be solved.
+            
+            Certain conditions are known to invalidate a puzzle, preventing the existence of a unique solution. This checks for those conditions.
+            </summary>
+            <value>
+              <c>true</c> if this instance is valid; otherwise, <c>false</c>.
+            </value>
+        </member>
+        <member name="P:SudokuSharp.Board.ExistsUniqueSolution">
+            <summary>
+            Verifies the existance of a unique solution
+            </summary>
+            <value>
+            <c>true</c> if [a unique solution exists]; otherwise, <c>false</c>.
+            </value>
+        </member>
+        <member name="M:SudokuSharp.Board.Solve">
+            <summary>
+            Attempts to fill in all cells in a puzzle using brute force.
+            The original puzzle remains unchanged.
+            </summary>
+            <returns>
+            If successful, a new instance of <see cref="T:SudokuSharp.Board"/> will be returned with all cells filled in.
+            If unsuccesful, a value of null will be returned.
+            </returns>
+        </member>
+        <member name="M:SudokuSharp.Board.#ctor">
+            <summary>
+            Initializes a new instance of the <see cref="T:SudokuSharp.Board"/> class, completely blank (ie every cell <see cref="T:SudokuSharp.Location"/> is empty).
+            </summary>
+        </member>
+        <member name="M:SudokuSharp.Board.#ctor(SudokuSharp.Board)">
+            <summary>
+            Copies an instance of the <see cref="T:SudokuSharp.Board"/> class.
+            </summary>
+            <param name="src">The source.</param>
+        </member>
+        <member name="M:SudokuSharp.Board.GetCell(SudokuSharp.Location)">
+            <summary>
+            Gets the value of a given cell.
+            </summary>
+            <param name="Where">The cell to check; may be provided as either an instance of <see cref="T:SudokuSharp.Location"/> or the integer index of the cell.</param>
+            <returns></returns>
+        </member>
+        <member name="M:SudokuSharp.Board.PutCell(SudokuSharp.Location,System.Int32)">
+            <summary>
+            Fills a cell in.
+            </summary>
+            <param name="Where">The <see cref="T:SudokuSharp.Location"/> of the cell to fill.</param>
+            <param name="value">The value to place; 0 for clear, or 1-9.</param>
+        </member>
+        <member name="P:SudokuSharp.Board.Item(SudokuSharp.Location)">
+            <summary>
+            Overrides array indexing (suare brackets []) for accessing locations in the Grid.
+            Essentially, it's another way to access GetCell and PutCell.
+            
+            You may use
+              <see cref="T:SudokuSharp.Location"/> where = new <see cref="T:SudokuSharp.Location"/>(x,y);
+              <see cref="T:System.Int32"/> result = myGrid[where];
+              myGrid[where] = result;
+            </summary>
+            <value>
+            The <see cref="T:System.Int32"/> representing the value of the cell (0 for empty, 1-9 for a value).
+            </value>
+            <param name="where">The <see cref="T:SudokuSharp.Location"/> to access.</param>
+            <returns></returns>
+        </member>
+        <member name="M:SudokuSharp.Board.GetCandidates(SudokuSharp.Location)">
+            <summary>
+            Gets a list of the values which may go here.
+            </summary>
+            <param name="Where">The <see cref="T:SudokuSharp.Location"/> of the cell to check.</param>
+            <returns>A <see cref="T:System.Collections.Generic.List`1"/> of possible values. We start with a list of digits 1-9, and remove any which are found in the same row, column, or zone.</returns>
+        </member>
+        <member name="M:SudokuSharp.Board.CreateSolutionAsync(System.Int32)">
+            <summary>
+            Creates a random Sudoku board, using the provided Seed for the randomizer.
+            
+            If a board could not be created, it will return a Null value.
+            </summary>
+            <param name="Seed">The seed to use for the random number generator.</param>
+            <returns>A <see cref="T:SudokuSharp.Board"/> with all cells filled in.</returns>
+        </member>
+        <member name="M:SudokuSharp.Board.CreatePuzzleAsync(SudokuSharp.Board,System.Int32)">
+            <summary>
+            Creates a puzzle with guaranteed to have your provided solution as the unique solution available.
+            </summary>
+            <param name="Solution">Your provided solution.</param>
+            <param name="Seed">The seed for the random generator.</param>
+            <returns>A <see cref="T:SudokuSharp.Board"/> with many cells blanked out. It is not guaranteed to have the minimum number of clues (clue removal order could affect this), nor is it guaranteed to be any particular level of difficulty.</returns>
+        </member>
+        <member name="M:SudokuSharp.Board.CreateSolution(System.Int32)">
+            <summary>
+            Creates a random Sudoku board, using the provided Seed for the randomizer.
+            
+            If a board could not be created, it will return a Null value.
+            </summary>
+            <param name="Seed">The seed to use for the random number generator.</param>
+            <returns>A <see cref="T:SudokuSharp.Board"/> with all cells filled in.</returns>
+        </member>
+        <member name="M:SudokuSharp.Board.CreatePuzzle(SudokuSharp.Board,System.Int32)">
+            <summary>
+            Creates a puzzle with guaranteed to have your provided solution as the unique solution available.
+            </summary>
+            <param name="Solution">Your provided solution.</param>
+            <param name="Seed">The seed for the random generator.</param>
+            <returns>A <see cref="T:SudokuSharp.Board"/> with many cells blanked out. It is not guaranteed to have the minimum number of clues (clue removal order could affect this), nor is it guaranteed to be any particular level of difficulty.</returns>
+        </member>
+        <member name="T:SudokuSharp.Location">
+            <summary>
+            The Location class is a reference to a specific cell on a Sudoku board.
+            It is internally represented as an integer for performance, but contains many useful methods
+            </summary>
+        </member>
+        <member name="M:SudokuSharp.Location.#ctor(System.Int32)">
+            <summary>
+            Initializes a new instance of the <see cref="T:SudokuSharp.Location"/> class.
+            </summary>
+            <param name="idx">The cell <see cref="F:SudokuSharp.Location.Index"/>.</param>
+        </member>
+        <member name="M:SudokuSharp.Location.op_Implicit(System.Int32)~SudokuSharp.Location">
+            <summary>
+            Performs an implicit conversion from <see cref="T:System.Int32"/> to <see cref="T:SudokuSharp.Location"/>.
+            </summary>
+            <param name="index">The cell <see cref="F:SudokuSharp.Location.Index"/>.</param>
+            <returns>
+            A new <see cref="T:SudokuSharp.Location"/>.
+            </returns>
+        </member>
+        <member name="M:SudokuSharp.Location.#ctor(System.Int32,System.Int32)">
+            <summary>
+            Initializes a new instance of the <see cref="T:SudokuSharp.Location"/> class. Instead of specifying the index of the cell, you may specify the row and column to use.
+            The parameters are specified in Column, Row order to match the X,Y convention.
+            </summary>
+            <param name="Column">The column.</param>
+            <param name="Row">The row.</param>
+        </member>
+        <member name="P:SudokuSharp.Location.All">
+            <summary>
+            Gets a collection of all indices, which may be iterated via foreach
+            </summary>
+            <value>
+            The ReadOnlyCollection of all indices.
+            </value>
+        </member>
+        <member name="P:SudokuSharp.Location.Row">
+            <summary>
+            Returns the Row of the specified <see cref="T:SudokuSharp.Location"/>.
+            </summary>
+            <value>
+            The row of the specified <see cref="T:SudokuSharp.Location"/>.
+            </value>
+        </member>
+        <member name="P:SudokuSharp.Location.Column">
+            <summary>
+            Gets the column of the specified <see cref="T:SudokuSharp.Location"/>.
+            </summary>
+            <value>
+            The column of the specified <see cref="T:SudokuSharp.Location"/>.
+            </value>
+        </member>
+        <member name="P:SudokuSharp.Location.Zone">
+            <summary>
+            Gets the zone of the specified <see cref="T:SudokuSharp.Location"/>.
+            </summary>
+            <value>
+            The zone of the specified <see cref="T:SudokuSharp.Location"/>.
+            The Zone is the 3x3 block to which the location belongs; there are nine of them on the Sudoku board and, together with each Row and Column, the Zone when solved will contain a single instance of each digit.
+            </value>
+        </member>
+        <member name="F:SudokuSharp.Location.Index">
+            <summary>
+            Gets the index.
+            </summary>
+            <value>
+            Indices are ordered beginning at 0 (the upper left corner), and running horizontally, and continuing on the following line.
+            For example, the first row is numbered 0,1,2... while the second row is numbered 9,10,11...
+            The lower right-hand corner is numbered 80.
+            </value>
+        </member>
+        <member name="M:SudokuSharp.Location.op_Implicit(SudokuSharp.Location)~System.Int32">
+            <summary>
+            Performs an implicit conversion from <see cref="T:SudokuSharp.Location"/> to <see cref="T:System.Int32"/>.
+            </summary>
+            <param name="Where">The <see cref="T:SudokuSharp.Location"/> to be cast.</param>
+            <returns>
+            The location Index, as an integer
+            </returns>
+        </member>
+        <member name="M:SudokuSharp.Location.GetConflictingIndices">
+            <summary>
+            Gets the cells which may cause conflicts with this one.
+            </summary>
+            <returns>An <see cref="T:System.Int32"/>[] array of all the indices in the current row, column, or zone. These are the only cells which may conflict with this cell.</returns>
+        </member>
+        <member name="M:SudokuSharp.Location.IsSameRow(SudokuSharp.Location)">
+            <summary>
+            Determines whether [is same row] [the specified <see cref="T:SudokuSharp.Location"/> CompareTo].
+            </summary>
+            <param name="CompareTo">The <see cref="T:SudokuSharp.Location"/> to be compared.</param>
+            <returns>True or False</returns>
+        </member>
+        <member name="M:SudokuSharp.Location.IsSameColumn(SudokuSharp.Location)">
+            <summary>
+            Determines whether [is same Column] [the specified <see cref="T:SudokuSharp.Location"/> CompareTo].
+            </summary>
+            <param name="CompareTo">The <see cref="T:SudokuSharp.Location"/> to be compared.</param>
+            <returns>True or False</returns>
+        </member>
+        <member name="M:SudokuSharp.Location.IsSameZone(SudokuSharp.Location)">
+            <summary>
+            Determines whether [is same Zone] [the specified <see cref="T:SudokuSharp.Location"/> CompareTo].
+            </summary>
+            <param name="CompareTo">The <see cref="T:SudokuSharp.Location"/> to be compared.</param>
+            <returns>True or False</returns>
+        </member>
+        <member name="M:SudokuSharp.Location.IsBlockedBy(SudokuSharp.Location)">
+            <summary>
+            Determines whether [the specified <see cref="T:SudokuSharp.Location"/> CompareTo] is either of the same row, column or zone as the calling instance.
+            </summary>
+            <param name="CompareTo">The <see cref="T:SudokuSharp.Location"/> to be compared.</param>
+            <returns>True or False</returns>
+        </member>
+        <member name="M:SudokuSharp.PencilGrid.#ctor">
+            <summary>
+            Initializes a new instance of the <see cref="T:SudokuSharp.PencilGrid"/> class with all fields blank.
+            </summary>
+        </member>
+        <member name="M:SudokuSharp.PencilGrid.#ctor(SudokuSharp.Board)">
+            <summary>
+            Initializes a new instance of the <see cref="T:SudokuSharp.PencilGrid"/> class, with pencil marks for everywhere a number is a candidate.
+            </summary>
+            <param name="src">The <see cref="T:SudokuSharp.Board"/> to work off of.</param>
+        </member>
+        <member name="M:SudokuSharp.Puzzle.#ctor">
+            <summary>
+            Default constructor.
+            </summary>
+        </member>
+        <member name="M:SudokuSharp.Puzzle.#ctor(System.Int32)">
+            <summary>
+            Initializes a new instance of the <see cref="T:SudokuSharp.Puzzle"/> class.
+            
+            The solution and givens are both generated using the same random seed.
+            </summary>
+            <param name="Seed">The random seed to use.</param>
+        </member>
+    </members>
+</doc>
